@@ -1,0 +1,31 @@
+menu "Dep2 Configuration"
+
+
+config DEP2_FEATURE_A
+    bool "Enable feature A in dep2"
+    default y
+    help
+      Enable feature A functionality
+
+config DEP2_FEATURE_B
+    bool "Enable feature B in dep2"
+    default y
+    help
+      Enable feature A functionality
+
+config DEP2_FEATURE_C
+    bool "Enable feature C in dep2"
+    default y
+    help
+      Enable feature A functionality
+    depends on DEP2_FEATURE_B
+
+
+config FORCE_DEP1_ON
+    bool "Force Enable feature A in dep1"
+    default y
+    help
+      Force Enable feature A
+    select DEP1_FEATURE_A
+
+endmenu
